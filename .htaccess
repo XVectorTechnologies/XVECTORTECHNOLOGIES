@@ -1,0 +1,18 @@
+RewriteEngine On
+RewriteBase /
+
+# ".html" remove kara ani folder format madhe convert kara
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.*)/$ $1.html [NC,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)/$ $1.html [L]
+
+# ".html" la clean URL "/about/" madhe redirect kara
+RewriteCond %{THE_REQUEST} /([^.]+)\.html [NC]
+RewriteRule ^ %1/ [R=301,L]
+
+# ✅ **Static files (CSS, JS, images) sathi fix**
+RewriteCond %{REQUEST_URI} !\.(css|js|jpg|jpeg|png|gif|ico|svg|woff|woff2|ttf|otf|eot|mp4|webp|pdf)$ [NC]
